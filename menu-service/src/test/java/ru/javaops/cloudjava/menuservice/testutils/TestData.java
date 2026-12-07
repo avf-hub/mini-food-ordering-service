@@ -31,4 +31,12 @@ public class TestData {
                 .build();
     }
 
+    public static UpdateMenuRequest updateMenuSomeRequest() {
+        return UpdateMenuRequest.builder()
+                .name("New Cappuccino 2")
+                .price(BigDecimal.valueOf(165.01))
+                .timeToCook(12000L)
+                .build();
+    }
+
 }
