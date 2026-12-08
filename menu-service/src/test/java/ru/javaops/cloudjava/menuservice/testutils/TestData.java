@@ -13,6 +13,8 @@ import static ru.javaops.cloudjava.menuservice.testutils.TestConstants.*;
 
 
 public class TestData {
+    public static final long MENU_ID_NOT_FOUND = 5000L;
+    public static final String MENU_TEST_NAME = "Cappuccino";
 
     public static IngredientCollection italianSaladIngredients() {
         return new IngredientCollection(
