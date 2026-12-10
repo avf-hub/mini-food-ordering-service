@@ -103,4 +103,54 @@ public class MenuItemControllerTest extends BaseTest {
                 .exchange()
                 .expectStatus().isNotFound();
     }
+
+    @Test
+    void getMenuItem_returnMenuItem_whenItExists() {
+        var id = getIdByName("Cappuccino");
+
+        webTestClient.get()
+                .uri(BASE_URL + "/" + id)
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(MenuItemDto.class)
+                .value(response -> {
+                    assertThat(response.getId()).isNotNull();
+                    assertThat(response.getName()).isEqualTo("Cappuccino");
+                });
+    }
+
+    @Test
+    void getMenuItem_returnMenuItem_whenItemNotFound() {
+        webTestClient.get()
+                .uri(BASE_URL + "/" + 5000L)
+                .exchange()
+                .expectStatus().isNotFound();
+    }
+
+    @Test
+    void getMenus_returnListMenus_whenEmptyListForCategory() {
+        webTestClient.get()
+                .uri(BASE_URL + "?category=empty")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBodyList(MenuItemDto.class)
+                .value(response -> {
+                    assertThat(response).isEmpty();
+                });
+    }
+
+    @Test
+    void getMenus_returnListMenus_whenCorrectListMenus() {
+        webTestClient.get()
+                .uri(BASE_URL + "?category=drinks&sort=az")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBodyList(MenuItemDto.class)
+                .value(items -> {
+                    assertThat(items).hasSize(3);
+                    assertThat(items.get(0).getName()).isEqualTo("Cappuccino");
+                    assertThat(items.get(1).getName()).isEqualTo("Tea");
+                    assertThat(items.get(2).getName()).isEqualTo("Wine");
+                });
+    }
 }
